@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title> Web Layout </title>
+
+<style>
+
+/* General Body */
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #0f172a;
+    margin: 0;
+}
+
+/* Container */
+.container {
+    display: flex;
+    width: 100%;
+}
+
+/* Header */
+header {
+    background-color: #1e3a8a;
+    padding: 10px;
+    text-align: center;
+    font-size: 28px;
+    color: white;
+}
+
+/* Top Navigation */
+ul.nav {
+    display: flex;
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    background-color: #2563eb;
+}
+
+ul.nav li a {
+    display: block;
+    color: white;
+    padding: 14px 18px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+ul.nav li a:hover {
+    background-color: #1e40af;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 25%;
+    background: #e0f2fe;
+    padding: 20px;
+}
+
+.sidebar ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.sidebar ul li a {
+    display: block;
+    padding: 12px;
+    text-decoration: none;
+    color: #0f172a;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.sidebar ul li a:hover {
+    background: #bae6fd;
+}
+
+/* Main Content */
+article {
+    padding: 20px;
+    width: 75%;
+    background-color: white;
+    min-height: 300px;
+}
+
+/* Footer */
+footer {
+    background-color: #1e3a8a;
+    padding: 10px;
+    text-align: center;
+    color: white;
+}
+
+/* Clearfix */
+section::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2> SDIHS </h2>
+    <h3 style="font-size: 18px;"> Santo Domingo Integrated High School </h3>
+</header>
+
+<!-- TOP NAVIGATION -->
+<ul class="nav">
+    <li><a href="#" onclick="loadContent('Home')">Home</a></li>
+    <li><a href="#" onclick="loadContent('First Quarter')">First Quarter</a></li>
+    <li><a href="#" onclick="loadContent('Second Quarter')">Second Quarter</a></li>
+    <li><a href="#" onclick="loadContent('About')">About</a></li>
+</ul>
+
+<section>
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <nav class="sidebar">
+        <ul>
+            <li><a href="#" onclick="loadContent('School Profile')">School Profile</a></li>
+            <li><a href="#" onclick="loadContent('SHS')">SHS</a></li>
+            <li><a href="#" onclick="loadContent('JHS')">JHS</a></li>
+        </ul>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <article id="content">
+        <h1>Welcome!</h1>
+        <p>
+            Santo Domingo Integrated High School was founded in 1971.<br>
+            It is located at Barangay Santo Domingo, City of Santa Rosa, Laguna.
+        </p>
+    </article>
+
+</div>
+</section>
+
+<footer>
+    <p> © 2025 SDIHS </p>
+</footer>
+
+<script>
+function loadContent(section) {
+
+    const content = document.getElementById("content");
+
+    if (section === "Home") {
+        content.innerHTML = `
+            <h2>Home</h2>
+            <p>Welcome to SDIHS official webpage.</p>
+        `;
+    }
+
+    else if (section === "School Profile") {
+        content.innerHTML = `
+            <h2>School Profile</h2>
+            <p>
+                Santo Domingo Integrated High School was founded in 1971 and continues
+                to provide quality education to students in Santa Rosa, Laguna.
+            </p>
+        `;
+    }
+
+    else if (section === "SHS") {
+        content.innerHTML = `
+            <h2>Senior High School</h2>
+            <p>Information about SHS programs and tracks.</p>
+        `;
+    }
+
+    else if (section === "JHS") {
+        content.innerHTML = `
+            <h2>Junior High School</h2>
+            <p>Information about JHS curriculum and activities.</p>
+        `;
+    }
+
+    else if (section === "First Quarter") {
+        content.innerHTML = `
+            <h2>First Quarter</h2>
+            <p>Activities and projects for the first grading period.</p>
+        `;
+    }
+
+    else if (section === "Second Quarter") {
+        content.innerHTML = `
+            <h2>Second Quarter</h2>
+            <p>Activities and projects for the second grading period.</p>
+        `;
+    }
+
+    else if (section === "About") {
+        content.innerHTML = `
+            <h2>About</h2>
+            <p>This website was created for school learning and practice.</p>
+        `;
+    }
+}
+</script>
+
+</body>
+</html>
